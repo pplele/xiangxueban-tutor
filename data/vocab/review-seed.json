@@ -1,213 +1,1569 @@
 {
   "_说明": "复习单词种子数据。今天先跑通 Unit 9 与「连词和介词」，明天继续往对应 key 的数组里追加即可，重跑脚本会自动去重。kind: word=单词 / phrase=短语或固定搭配。",
   "textbook:unit9": [
-    { "term": "administer", "kind": "word" },
-    { "term": "administration", "kind": "word" },
-    { "term": "administrative", "kind": "word" },
-    { "term": "mayor", "kind": "word" },
-    { "term": "secretary", "kind": "word" },
-    { "term": "govern", "kind": "word" },
-    { "term": "governor", "kind": "word" },
-    { "term": "violent", "kind": "word" },
-    { "term": "violence", "kind": "word" },
-    { "term": "virtue", "kind": "word" },
-    { "term": "via", "kind": "word" },
-    { "term": "deeply", "kind": "word" },
-    { "term": "depth", "kind": "word" },
-    { "term": "shadow", "kind": "word" },
-    { "term": "hollow", "kind": "word" },
-    { "term": "lower", "kind": "word" },
-    { "term": "shelter", "kind": "word" },
-    { "term": "slide", "kind": "word" },
-    { "term": "phrase", "kind": "word" },
-    { "term": "sweep", "kind": "word" },
-    { "term": "incline", "kind": "word" },
-    { "term": "decline", "kind": "word" },
-    { "term": "slope", "kind": "word" },
-    { "term": "steep", "kind": "word" },
-    { "term": "attract", "kind": "word" },
-    { "term": "attractive", "kind": "word" },
-    { "term": "attraction", "kind": "word" },
-    { "term": "distract", "kind": "word" },
-    { "term": "fascinate", "kind": "word" },
-    { "term": "obsess", "kind": "word" },
-    { "term": "obsession", "kind": "word" },
-    { "term": "absorb", "kind": "word" },
-    { "term": "strain", "kind": "word" },
-    { "term": "drag", "kind": "word" },
-    { "term": "subtract", "kind": "word" },
-    { "term": "supreme", "kind": "word" },
-    { "term": "supervise", "kind": "word" },
-    { "term": "supervision", "kind": "word" },
-    { "term": "visible", "kind": "word" },
-    { "term": "invisible", "kind": "word" },
-    { "term": "vision", "kind": "word" },
-    { "term": "devise", "kind": "word" },
-    { "term": "revise", "kind": "word" },
-    { "term": "revision", "kind": "word" },
-    { "term": "view", "kind": "word" },
-    { "term": "review", "kind": "word" },
-    { "term": "surround", "kind": "word" },
-    { "term": "surroundings", "kind": "word" },
-    { "term": "circumstance", "kind": "word" },
-    { "term": "atmosphere", "kind": "word" },
-    { "term": "fatigue", "kind": "word" },
-    { "term": "recycle", "kind": "word" },
-    { "term": "cigarette", "kind": "word" },
-    { "term": "alcohol", "kind": "word" },
-    { "term": "revival", "kind": "word" },
-    { "term": "survival", "kind": "word" },
-    { "term": "survivor", "kind": "word" },
-    { "term": "breath", "kind": "word" },
-    { "term": "breathe", "kind": "word" },
-    { "term": "living", "kind": "word" },
-    { "term": "lively", "kind": "word" },
-    { "term": "alive", "kind": "word" },
-    { "term": "horror", "kind": "word" },
-    { "term": "horrible", "kind": "word" },
-    { "term": "strap", "kind": "word" },
-    { "term": "dilemma", "kind": "word" },
-    { "term": "trace", "kind": "word" },
-    { "term": "tale", "kind": "word" },
-    { "term": "racial", "kind": "word" },
-    { "term": "hunt", "kind": "word" },
-    { "term": "hunter", "kind": "word" },
-    { "term": "route", "kind": "word" },
-    { "term": "track", "kind": "word" },
-    { "term": "lane", "kind": "word" },
-    { "term": "abandon", "kind": "word" },
-    { "term": "abuse", "kind": "word" },
-    { "term": "abusive", "kind": "word" },
-    { "term": "enormous", "kind": "word" },
-    { "term": "vast", "kind": "word" },
-    { "term": "immense", "kind": "word" },
-    { "term": "largely", "kind": "word" },
-    { "term": "tremendous", "kind": "word" },
-    { "term": "heaven", "kind": "word" },
-    { "term": "triumph", "kind": "word" },
-    { "term": "victory", "kind": "word" },
-    { "term": "variable", "kind": "word" },
-    { "term": "various", "kind": "word" },
-    { "term": "alter", "kind": "word" },
-    { "term": "alternative", "kind": "word" },
-    { "term": "rapid", "kind": "word" },
-    { "term": "rapidly", "kind": "word" },
-    { "term": "evolve", "kind": "word" },
-    { "term": "evolution", "kind": "word" },
-    { "term": "evolutionary", "kind": "word" },
-    { "term": "revolve", "kind": "word" },
-    { "term": "revolution", "kind": "word" },
-    { "term": "revolutionary", "kind": "word" },
-    { "term": "involve", "kind": "word" },
-    { "term": "spice", "kind": "word" },
-    { "term": "conversation", "kind": "word" },
-    { "term": "convert", "kind": "word" },
-    { "term": "conversion", "kind": "word" },
-    { "term": "convertible", "kind": "word" },
-    { "term": "satellite", "kind": "word" },
-    { "term": "diverse", "kind": "word" },
-    { "term": "reverse", "kind": "word" },
-    { "term": "anniversary", "kind": "word" },
-    { "term": "animal", "kind": "word" },
-    { "term": "central", "kind": "word" },
-    { "term": "core", "kind": "word" },
-    { "term": "decorate", "kind": "word" },
-    { "term": "decoration", "kind": "word" },
-    { "term": "incentive", "kind": "word" },
-    { "term": "tone", "kind": "word" },
-    { "term": "concentrate", "kind": "word" },
-    { "term": "concentration", "kind": "word" },
-    { "term": "focus", "kind": "word" },
-    { "term": "attention", "kind": "word" },
-    { "term": "emphasise", "kind": "word" },
-    { "term": "emphasis", "kind": "word" },
-    { "term": "analyse", "kind": "word" },
-    { "term": "analyst", "kind": "word" },
-    { "term": "analysis", "kind": "word" },
-    { "term": "qualified", "kind": "word" },
-    { "term": "scarce", "kind": "word" },
-    { "term": "scarcely", "kind": "word" },
-    { "term": "seldom", "kind": "word" },
-    { "term": "vehicle", "kind": "word" },
-    { "term": "characteristic", "kind": "word" },
-    { "term": "characterise", "kind": "word" },
-    { "term": "feather", "kind": "word" },
-    { "term": "identification", "kind": "word" },
-    { "term": "doubt", "kind": "word" },
-    { "term": "undoubtedly", "kind": "word" },
-    { "term": "doubtful", "kind": "word" },
-    { "term": "sceptical", "kind": "word" },
-    { "term": "scepticism", "kind": "word" },
-    { "term": "certain", "kind": "word" },
-    { "term": "certainly", "kind": "word" },
-    { "term": "uncertain", "kind": "word" },
-    { "term": "certificate", "kind": "word" },
-    { "term": "insure", "kind": "word" },
-    { "term": "insurance", "kind": "word" }
+    {
+      "term": "administer",
+      "kind": "word"
+    },
+    {
+      "term": "administration",
+      "kind": "word"
+    },
+    {
+      "term": "administrative",
+      "kind": "word"
+    },
+    {
+      "term": "mayor",
+      "kind": "word"
+    },
+    {
+      "term": "secretary",
+      "kind": "word"
+    },
+    {
+      "term": "govern",
+      "kind": "word"
+    },
+    {
+      "term": "governor",
+      "kind": "word"
+    },
+    {
+      "term": "violent",
+      "kind": "word"
+    },
+    {
+      "term": "violence",
+      "kind": "word"
+    },
+    {
+      "term": "virtue",
+      "kind": "word"
+    },
+    {
+      "term": "via",
+      "kind": "word"
+    },
+    {
+      "term": "deeply",
+      "kind": "word"
+    },
+    {
+      "term": "depth",
+      "kind": "word"
+    },
+    {
+      "term": "shadow",
+      "kind": "word"
+    },
+    {
+      "term": "hollow",
+      "kind": "word"
+    },
+    {
+      "term": "lower",
+      "kind": "word"
+    },
+    {
+      "term": "shelter",
+      "kind": "word"
+    },
+    {
+      "term": "slide",
+      "kind": "word"
+    },
+    {
+      "term": "phrase",
+      "kind": "word"
+    },
+    {
+      "term": "sweep",
+      "kind": "word"
+    },
+    {
+      "term": "incline",
+      "kind": "word"
+    },
+    {
+      "term": "decline",
+      "kind": "word"
+    },
+    {
+      "term": "slope",
+      "kind": "word"
+    },
+    {
+      "term": "steep",
+      "kind": "word"
+    },
+    {
+      "term": "attract",
+      "kind": "word"
+    },
+    {
+      "term": "attractive",
+      "kind": "word"
+    },
+    {
+      "term": "attraction",
+      "kind": "word"
+    },
+    {
+      "term": "distract",
+      "kind": "word"
+    },
+    {
+      "term": "fascinate",
+      "kind": "word"
+    },
+    {
+      "term": "obsess",
+      "kind": "word"
+    },
+    {
+      "term": "obsession",
+      "kind": "word"
+    },
+    {
+      "term": "absorb",
+      "kind": "word"
+    },
+    {
+      "term": "strain",
+      "kind": "word"
+    },
+    {
+      "term": "drag",
+      "kind": "word"
+    },
+    {
+      "term": "subtract",
+      "kind": "word"
+    },
+    {
+      "term": "supreme",
+      "kind": "word"
+    },
+    {
+      "term": "supervise",
+      "kind": "word"
+    },
+    {
+      "term": "supervision",
+      "kind": "word"
+    },
+    {
+      "term": "visible",
+      "kind": "word"
+    },
+    {
+      "term": "invisible",
+      "kind": "word"
+    },
+    {
+      "term": "vision",
+      "kind": "word"
+    },
+    {
+      "term": "devise",
+      "kind": "word"
+    },
+    {
+      "term": "revise",
+      "kind": "word"
+    },
+    {
+      "term": "revision",
+      "kind": "word"
+    },
+    {
+      "term": "view",
+      "kind": "word"
+    },
+    {
+      "term": "review",
+      "kind": "word"
+    },
+    {
+      "term": "surround",
+      "kind": "word"
+    },
+    {
+      "term": "surroundings",
+      "kind": "word"
+    },
+    {
+      "term": "circumstance",
+      "kind": "word"
+    },
+    {
+      "term": "atmosphere",
+      "kind": "word"
+    },
+    {
+      "term": "fatigue",
+      "kind": "word"
+    },
+    {
+      "term": "recycle",
+      "kind": "word"
+    },
+    {
+      "term": "cigarette",
+      "kind": "word"
+    },
+    {
+      "term": "alcohol",
+      "kind": "word"
+    },
+    {
+      "term": "revival",
+      "kind": "word"
+    },
+    {
+      "term": "survival",
+      "kind": "word"
+    },
+    {
+      "term": "survivor",
+      "kind": "word"
+    },
+    {
+      "term": "breath",
+      "kind": "word"
+    },
+    {
+      "term": "breathe",
+      "kind": "word"
+    },
+    {
+      "term": "living",
+      "kind": "word"
+    },
+    {
+      "term": "lively",
+      "kind": "word"
+    },
+    {
+      "term": "alive",
+      "kind": "word"
+    },
+    {
+      "term": "horror",
+      "kind": "word"
+    },
+    {
+      "term": "horrible",
+      "kind": "word"
+    },
+    {
+      "term": "strap",
+      "kind": "word"
+    },
+    {
+      "term": "dilemma",
+      "kind": "word"
+    },
+    {
+      "term": "trace",
+      "kind": "word"
+    },
+    {
+      "term": "tale",
+      "kind": "word"
+    },
+    {
+      "term": "racial",
+      "kind": "word"
+    },
+    {
+      "term": "hunt",
+      "kind": "word"
+    },
+    {
+      "term": "hunter",
+      "kind": "word"
+    },
+    {
+      "term": "route",
+      "kind": "word"
+    },
+    {
+      "term": "track",
+      "kind": "word"
+    },
+    {
+      "term": "lane",
+      "kind": "word"
+    },
+    {
+      "term": "abandon",
+      "kind": "word"
+    },
+    {
+      "term": "abuse",
+      "kind": "word"
+    },
+    {
+      "term": "abusive",
+      "kind": "word"
+    },
+    {
+      "term": "enormous",
+      "kind": "word"
+    },
+    {
+      "term": "vast",
+      "kind": "word"
+    },
+    {
+      "term": "immense",
+      "kind": "word"
+    },
+    {
+      "term": "largely",
+      "kind": "word"
+    },
+    {
+      "term": "tremendous",
+      "kind": "word"
+    },
+    {
+      "term": "heaven",
+      "kind": "word"
+    },
+    {
+      "term": "triumph",
+      "kind": "word"
+    },
+    {
+      "term": "victory",
+      "kind": "word"
+    },
+    {
+      "term": "variable",
+      "kind": "word"
+    },
+    {
+      "term": "various",
+      "kind": "word"
+    },
+    {
+      "term": "alter",
+      "kind": "word"
+    },
+    {
+      "term": "alternative",
+      "kind": "word"
+    },
+    {
+      "term": "rapid",
+      "kind": "word"
+    },
+    {
+      "term": "rapidly",
+      "kind": "word"
+    },
+    {
+      "term": "evolve",
+      "kind": "word"
+    },
+    {
+      "term": "evolution",
+      "kind": "word"
+    },
+    {
+      "term": "evolutionary",
+      "kind": "word"
+    },
+    {
+      "term": "revolve",
+      "kind": "word"
+    },
+    {
+      "term": "revolution",
+      "kind": "word"
+    },
+    {
+      "term": "revolutionary",
+      "kind": "word"
+    },
+    {
+      "term": "involve",
+      "kind": "word"
+    },
+    {
+      "term": "spice",
+      "kind": "word"
+    },
+    {
+      "term": "conversation",
+      "kind": "word"
+    },
+    {
+      "term": "convert",
+      "kind": "word"
+    },
+    {
+      "term": "conversion",
+      "kind": "word"
+    },
+    {
+      "term": "convertible",
+      "kind": "word"
+    },
+    {
+      "term": "satellite",
+      "kind": "word"
+    },
+    {
+      "term": "diverse",
+      "kind": "word"
+    },
+    {
+      "term": "reverse",
+      "kind": "word"
+    },
+    {
+      "term": "anniversary",
+      "kind": "word"
+    },
+    {
+      "term": "animal",
+      "kind": "word"
+    },
+    {
+      "term": "central",
+      "kind": "word"
+    },
+    {
+      "term": "core",
+      "kind": "word"
+    },
+    {
+      "term": "decorate",
+      "kind": "word"
+    },
+    {
+      "term": "decoration",
+      "kind": "word"
+    },
+    {
+      "term": "incentive",
+      "kind": "word"
+    },
+    {
+      "term": "tone",
+      "kind": "word"
+    },
+    {
+      "term": "concentrate",
+      "kind": "word"
+    },
+    {
+      "term": "concentration",
+      "kind": "word"
+    },
+    {
+      "term": "focus",
+      "kind": "word"
+    },
+    {
+      "term": "attention",
+      "kind": "word"
+    },
+    {
+      "term": "emphasise",
+      "kind": "word"
+    },
+    {
+      "term": "emphasis",
+      "kind": "word"
+    },
+    {
+      "term": "analyse",
+      "kind": "word"
+    },
+    {
+      "term": "analyst",
+      "kind": "word"
+    },
+    {
+      "term": "analysis",
+      "kind": "word"
+    },
+    {
+      "term": "qualified",
+      "kind": "word"
+    },
+    {
+      "term": "scarce",
+      "kind": "word"
+    },
+    {
+      "term": "scarcely",
+      "kind": "word"
+    },
+    {
+      "term": "seldom",
+      "kind": "word"
+    },
+    {
+      "term": "vehicle",
+      "kind": "word"
+    },
+    {
+      "term": "characteristic",
+      "kind": "word"
+    },
+    {
+      "term": "characterise",
+      "kind": "word"
+    },
+    {
+      "term": "feather",
+      "kind": "word"
+    },
+    {
+      "term": "identification",
+      "kind": "word"
+    },
+    {
+      "term": "doubt",
+      "kind": "word"
+    },
+    {
+      "term": "undoubtedly",
+      "kind": "word"
+    },
+    {
+      "term": "doubtful",
+      "kind": "word"
+    },
+    {
+      "term": "sceptical",
+      "kind": "word"
+    },
+    {
+      "term": "scepticism",
+      "kind": "word"
+    },
+    {
+      "term": "certain",
+      "kind": "word"
+    },
+    {
+      "term": "certainly",
+      "kind": "word"
+    },
+    {
+      "term": "uncertain",
+      "kind": "word"
+    },
+    {
+      "term": "certificate",
+      "kind": "word"
+    },
+    {
+      "term": "insure",
+      "kind": "word"
+    },
+    {
+      "term": "insurance",
+      "kind": "word"
+    }
   ],
   "question:conjprep": [
-    { "term": "at a time", "meaning": "一次", "kind": "phrase" },
-    { "term": "charged", "meaning": "被指控的；收费的", "kind": "word" },
-    { "term": "using", "meaning": "使用", "kind": "word" },
-    { "term": "her own purpose", "meaning": "她自己的目的", "kind": "phrase" },
-    { "term": "charge sb with sth", "meaning": "指控某人犯…", "kind": "phrase" },
-    { "term": "blame sb for sth", "meaning": "因某事责备某人", "kind": "phrase" },
-    { "term": "suspect sb of sth", "meaning": "怀疑某人…", "kind": "phrase" },
-    { "term": "keep in shape", "meaning": "保持身材", "kind": "phrase" },
-    { "term": "the bell rings", "meaning": "铃响", "kind": "phrase" },
-    { "term": "our actions", "meaning": "我们的行动", "kind": "phrase" },
-    { "term": "at the risk of", "meaning": "冒…的风险", "kind": "phrase" },
-    { "term": "at the cost of", "meaning": "以…为代价", "kind": "phrase" },
-    { "term": "at the end of", "meaning": "在…的末尾", "kind": "phrase" },
-    { "term": "at the mercy of", "meaning": "受…支配", "kind": "phrase" },
-    { "term": "later", "meaning": "后来", "kind": "word" },
-    { "term": "respectively", "meaning": "分别地", "kind": "word" },
-    { "term": "stand for", "meaning": "代表", "kind": "phrase" },
-    { "term": "surprising", "meaning": "令人惊讶的", "kind": "word" },
-    { "term": "after all", "meaning": "毕竟", "kind": "phrase" },
-    { "term": "above all", "meaning": "首先", "kind": "phrase" },
-    { "term": "all in all", "meaning": "总而言之", "kind": "phrase" },
-    { "term": "despite all", "meaning": "尽管如此", "kind": "phrase" },
-    { "term": "naughty", "meaning": "顽皮的", "kind": "word" },
-    { "term": "out of control", "meaning": "失控", "kind": "phrase" },
-    { "term": "without question", "meaning": "毫无疑问", "kind": "phrase" },
-    { "term": "under control", "meaning": "处于控制之下", "kind": "phrase" },
-    { "term": "tired", "meaning": "疲惫的（易与 tried 混）", "kind": "word" },
-    { "term": "in effect", "meaning": "实际上", "kind": "phrase" },
-    { "term": "in force", "meaning": "有效", "kind": "phrase" },
-    { "term": "in vain", "meaning": "徒劳", "kind": "phrase" },
-    { "term": "in turn", "meaning": "轮流", "kind": "phrase" },
-    { "term": "bare", "meaning": "光秃的；空的；赤裸的", "kind": "word" },
-    { "term": "barely", "meaning": "几乎不", "kind": "word" },
-    { "term": "event", "meaning": "事件", "kind": "word" },
-    { "term": "planner", "meaning": "规划者", "kind": "word" },
-    { "term": "by no means", "meaning": "绝不，一点也不", "kind": "phrase" },
-    { "term": "in charge of", "meaning": "负责", "kind": "phrase" },
-    { "term": "be away", "meaning": "不在，外出", "kind": "phrase" },
-    { "term": "pick up", "meaning": "接人；捡起", "kind": "phrase" },
-    { "term": "at the sight of", "meaning": "一看见…就", "kind": "phrase" },
-    { "term": "be open to sb", "meaning": "对某人开放", "kind": "phrase" },
-    { "term": "regardless of", "meaning": "不管，不论", "kind": "phrase" },
-    { "term": "along with", "meaning": "与…一起", "kind": "phrase" },
-    { "term": "to state", "meaning": "陈述", "kind": "phrase" },
-    { "term": "the fact", "meaning": "事实", "kind": "phrase" },
-    { "term": "in case of", "meaning": "万一", "kind": "phrase" },
-    { "term": "for the sake of", "meaning": "为了，看在…的份上", "kind": "phrase" },
-    { "term": "up to", "meaning": "达到，直到", "kind": "phrase" },
-    { "term": "instead of", "meaning": "而不是", "kind": "phrase" },
-    { "term": "until", "meaning": "直到", "kind": "word" },
-    { "term": "unite", "meaning": "统一", "kind": "word" },
-    { "term": "unity", "meaning": "团结", "kind": "word" },
-    { "term": "out of sight", "meaning": "看不见", "kind": "phrase" },
-    { "term": "out of trouble", "meaning": "脱离险境", "kind": "phrase" },
-    { "term": "out of order", "meaning": "出故障", "kind": "phrase" },
-    { "term": "out of place", "meaning": "不合适", "kind": "phrase" },
-    { "term": "on the way", "meaning": "在路上", "kind": "phrase" },
-    { "term": "in the way", "meaning": "妨碍", "kind": "phrase" },
-    { "term": "by the way", "meaning": "顺便说一下", "kind": "phrase" },
-    { "term": "all the way", "meaning": "一路上", "kind": "phrase" },
-    { "term": "at one time", "meaning": "曾经，同时", "kind": "phrase" },
-    { "term": "in no time", "meaning": "立刻马上", "kind": "phrase" },
-    { "term": "in time", "meaning": "及时", "kind": "phrase" }
+    {
+      "term": "at a time",
+      "meaning": "一次",
+      "kind": "phrase"
+    },
+    {
+      "term": "charged",
+      "meaning": "被指控的；收费的",
+      "kind": "word"
+    },
+    {
+      "term": "using",
+      "meaning": "使用",
+      "kind": "word"
+    },
+    {
+      "term": "her own purpose",
+      "meaning": "她自己的目的",
+      "kind": "phrase"
+    },
+    {
+      "term": "charge sb with sth",
+      "meaning": "指控某人犯…",
+      "kind": "phrase"
+    },
+    {
+      "term": "blame sb for sth",
+      "meaning": "因某事责备某人",
+      "kind": "phrase"
+    },
+    {
+      "term": "suspect sb of sth",
+      "meaning": "怀疑某人…",
+      "kind": "phrase"
+    },
+    {
+      "term": "keep in shape",
+      "meaning": "保持身材",
+      "kind": "phrase"
+    },
+    {
+      "term": "the bell rings",
+      "meaning": "铃响",
+      "kind": "phrase"
+    },
+    {
+      "term": "our actions",
+      "meaning": "我们的行动",
+      "kind": "phrase"
+    },
+    {
+      "term": "at the risk of",
+      "meaning": "冒…的风险",
+      "kind": "phrase"
+    },
+    {
+      "term": "at the cost of",
+      "meaning": "以…为代价",
+      "kind": "phrase"
+    },
+    {
+      "term": "at the end of",
+      "meaning": "在…的末尾",
+      "kind": "phrase"
+    },
+    {
+      "term": "at the mercy of",
+      "meaning": "受…支配",
+      "kind": "phrase"
+    },
+    {
+      "term": "later",
+      "meaning": "后来",
+      "kind": "word"
+    },
+    {
+      "term": "respectively",
+      "meaning": "分别地",
+      "kind": "word"
+    },
+    {
+      "term": "stand for",
+      "meaning": "代表",
+      "kind": "phrase"
+    },
+    {
+      "term": "surprising",
+      "meaning": "令人惊讶的",
+      "kind": "word"
+    },
+    {
+      "term": "after all",
+      "meaning": "毕竟",
+      "kind": "phrase"
+    },
+    {
+      "term": "above all",
+      "meaning": "首先",
+      "kind": "phrase"
+    },
+    {
+      "term": "all in all",
+      "meaning": "总而言之",
+      "kind": "phrase"
+    },
+    {
+      "term": "despite all",
+      "meaning": "尽管如此",
+      "kind": "phrase"
+    },
+    {
+      "term": "naughty",
+      "meaning": "顽皮的",
+      "kind": "word"
+    },
+    {
+      "term": "out of control",
+      "meaning": "失控",
+      "kind": "phrase"
+    },
+    {
+      "term": "without question",
+      "meaning": "毫无疑问",
+      "kind": "phrase"
+    },
+    {
+      "term": "under control",
+      "meaning": "处于控制之下",
+      "kind": "phrase"
+    },
+    {
+      "term": "tired",
+      "meaning": "疲惫的（易与 tried 混）",
+      "kind": "word"
+    },
+    {
+      "term": "in effect",
+      "meaning": "实际上",
+      "kind": "phrase"
+    },
+    {
+      "term": "in force",
+      "meaning": "有效",
+      "kind": "phrase"
+    },
+    {
+      "term": "in vain",
+      "meaning": "徒劳",
+      "kind": "phrase"
+    },
+    {
+      "term": "in turn",
+      "meaning": "轮流",
+      "kind": "phrase"
+    },
+    {
+      "term": "bare",
+      "meaning": "光秃的；空的；赤裸的",
+      "kind": "word"
+    },
+    {
+      "term": "barely",
+      "meaning": "几乎不",
+      "kind": "word"
+    },
+    {
+      "term": "event",
+      "meaning": "事件",
+      "kind": "word"
+    },
+    {
+      "term": "planner",
+      "meaning": "规划者",
+      "kind": "word"
+    },
+    {
+      "term": "by no means",
+      "meaning": "绝不，一点也不",
+      "kind": "phrase"
+    },
+    {
+      "term": "in charge of",
+      "meaning": "负责",
+      "kind": "phrase"
+    },
+    {
+      "term": "be away",
+      "meaning": "不在，外出",
+      "kind": "phrase"
+    },
+    {
+      "term": "pick up",
+      "meaning": "接人；捡起",
+      "kind": "phrase"
+    },
+    {
+      "term": "at the sight of",
+      "meaning": "一看见…就",
+      "kind": "phrase"
+    },
+    {
+      "term": "be open to sb",
+      "meaning": "对某人开放",
+      "kind": "phrase"
+    },
+    {
+      "term": "regardless of",
+      "meaning": "不管，不论",
+      "kind": "phrase"
+    },
+    {
+      "term": "along with",
+      "meaning": "与…一起",
+      "kind": "phrase"
+    },
+    {
+      "term": "to state",
+      "meaning": "陈述",
+      "kind": "phrase"
+    },
+    {
+      "term": "the fact",
+      "meaning": "事实",
+      "kind": "phrase"
+    },
+    {
+      "term": "in case of",
+      "meaning": "万一",
+      "kind": "phrase"
+    },
+    {
+      "term": "for the sake of",
+      "meaning": "为了，看在…的份上",
+      "kind": "phrase"
+    },
+    {
+      "term": "up to",
+      "meaning": "达到，直到",
+      "kind": "phrase"
+    },
+    {
+      "term": "instead of",
+      "meaning": "而不是",
+      "kind": "phrase"
+    },
+    {
+      "term": "until",
+      "meaning": "直到",
+      "kind": "word"
+    },
+    {
+      "term": "unite",
+      "meaning": "统一",
+      "kind": "word"
+    },
+    {
+      "term": "unity",
+      "meaning": "团结",
+      "kind": "word"
+    },
+    {
+      "term": "out of sight",
+      "meaning": "看不见",
+      "kind": "phrase"
+    },
+    {
+      "term": "out of trouble",
+      "meaning": "脱离险境",
+      "kind": "phrase"
+    },
+    {
+      "term": "out of order",
+      "meaning": "出故障",
+      "kind": "phrase"
+    },
+    {
+      "term": "out of place",
+      "meaning": "不合适",
+      "kind": "phrase"
+    },
+    {
+      "term": "on the way",
+      "meaning": "在路上",
+      "kind": "phrase"
+    },
+    {
+      "term": "in the way",
+      "meaning": "妨碍",
+      "kind": "phrase"
+    },
+    {
+      "term": "by the way",
+      "meaning": "顺便说一下",
+      "kind": "phrase"
+    },
+    {
+      "term": "all the way",
+      "meaning": "一路上",
+      "kind": "phrase"
+    },
+    {
+      "term": "at one time",
+      "meaning": "曾经，同时",
+      "kind": "phrase"
+    },
+    {
+      "term": "in no time",
+      "meaning": "立刻马上",
+      "kind": "phrase"
+    },
+    {
+      "term": "in time",
+      "meaning": "及时",
+      "kind": "phrase"
+    }
+  ],
+  "textbook:unit10": [
+    {
+      "term": "fancy",
+      "meaning": "花哨的；喜爱；想象"
+    },
+    {
+      "term": "fantasy",
+      "meaning": "幻想；想象"
+    },
+    {
+      "term": "fantastic",
+      "meaning": "极好的；幻想的"
+    },
+    {
+      "term": "coast",
+      "meaning": "海岸"
+    },
+    {
+      "term": "coastal",
+      "meaning": "海岸的"
+    },
+    {
+      "term": "sail",
+      "meaning": "航行；帆"
+    },
+    {
+      "term": "voyage",
+      "meaning": "航行；旅行"
+    },
+    {
+      "term": "marine",
+      "meaning": "海洋的；海军的"
+    },
+    {
+      "term": "seal",
+      "meaning": "海豹；密封"
+    },
+    {
+      "term": "conceal",
+      "meaning": "隐藏；隐瞒"
+    },
+    {
+      "term": "wreck",
+      "meaning": "残骸；破坏"
+    },
+    {
+      "term": "fat",
+      "meaning": "脂肪；肥胖的"
+    },
+    {
+      "term": "obesity",
+      "meaning": "肥胖"
+    },
+    {
+      "term": "obese",
+      "meaning": "肥胖的"
+    },
+    {
+      "term": "slice",
+      "meaning": "薄片；切片"
+    },
+    {
+      "term": "lean",
+      "meaning": "瘦的；倚靠"
+    },
+    {
+      "term": "weight",
+      "meaning": "重量"
+    },
+    {
+      "term": "weigh",
+      "meaning": "称重；权衡"
+    },
+    {
+      "term": "vessel",
+      "meaning": "船；容器"
+    },
+    {
+      "term": "literature",
+      "meaning": "文学；文献"
+    },
+    {
+      "term": "little",
+      "meaning": "小的；很少"
+    },
+    {
+      "term": "mental",
+      "meaning": "精神的；智力的"
+    },
+    {
+      "term": "whole",
+      "meaning": "整个的"
+    },
+    {
+      "term": "digital",
+      "meaning": "数字的"
+    },
+    {
+      "term": "fatal",
+      "meaning": "致命的"
+    },
+    {
+      "term": "talent",
+      "meaning": "天赋；人才"
+    },
+    {
+      "term": "present",
+      "meaning": "现在的；出席；呈现"
+    },
+    {
+      "term": "presence",
+      "meaning": "存在；出席"
+    },
+    {
+      "term": "absent",
+      "meaning": "缺席的；心不在焉的"
+    },
+    {
+      "term": "absent-minded",
+      "meaning": "心不在焉的"
+    },
+    {
+      "term": "absence",
+      "meaning": "缺席；缺乏"
+    },
+    {
+      "term": "representative",
+      "meaning": "代表；典型的"
+    },
+    {
+      "term": "delegate",
+      "meaning": "代表；委派"
+    },
+    {
+      "term": "vital",
+      "meaning": "至关重要的"
+    },
+    {
+      "term": "indispensable",
+      "meaning": "不可或缺的"
+    },
+    {
+      "term": "inevitable",
+      "meaning": "不可避免的"
+    },
+    {
+      "term": "essential",
+      "meaning": "必要的；本质的"
+    },
+    {
+      "term": "critical",
+      "meaning": "批判的；关键的"
+    },
+    {
+      "term": "critic",
+      "meaning": "评论家；批评者"
+    },
+    {
+      "term": "criticism",
+      "meaning": "批评；评论"
+    },
+    {
+      "term": "criticise",
+      "meaning": "批评"
+    },
+    {
+      "term": "criticize",
+      "meaning": "批评（美）"
+    },
+    {
+      "term": "ironic",
+      "meaning": "讽刺的"
+    },
+    {
+      "term": "prime",
+      "meaning": "主要的；首要的"
+    },
+    {
+      "term": "primitive",
+      "meaning": "原始的"
+    },
+    {
+      "term": "assignment",
+      "meaning": "作业；任务"
+    },
+    {
+      "term": "remark",
+      "meaning": "评论；话语"
+    },
+    {
+      "term": "remarkable",
+      "meaning": "卓越的；显著的"
+    },
+    {
+      "term": "comment",
+      "meaning": "评论"
+    },
+    {
+      "term": "symbolic",
+      "meaning": "象征的"
+    },
+    {
+      "term": "symbolise",
+      "meaning": "象征"
+    },
+    {
+      "term": "brand",
+      "meaning": "品牌"
+    },
+    {
+      "term": "label",
+      "meaning": "标签；标明"
+    },
+    {
+      "term": "symptom",
+      "meaning": "症状"
+    },
+    {
+      "term": "sympathy",
+      "meaning": "同情"
+    },
+    {
+      "term": "sympathise",
+      "meaning": "同情"
+    },
+    {
+      "term": "pity",
+      "meaning": "怜悯；遗憾"
+    },
+    {
+      "term": "regret",
+      "meaning": "后悔；遗憾"
+    },
+    {
+      "term": "apologise",
+      "meaning": "道歉"
+    },
+    {
+      "term": "apology",
+      "meaning": "道歉"
+    },
+    {
+      "term": "forgive",
+      "meaning": "原谅"
+    },
+    {
+      "term": "forget",
+      "meaning": "忘记"
+    },
+    {
+      "term": "forgettable",
+      "meaning": "容易忘记的"
+    },
+    {
+      "term": "reason",
+      "meaning": "原因；推理"
+    },
+    {
+      "term": "reasonable",
+      "meaning": "合理的"
+    },
+    {
+      "term": "sake",
+      "meaning": "缘故；利益"
+    },
+    {
+      "term": "element",
+      "meaning": "元素；要素"
+    },
+    {
+      "term": "elementary",
+      "meaning": "基础的；初级的"
+    },
+    {
+      "term": "factor",
+      "meaning": "因素"
+    },
+    {
+      "term": "due to",
+      "meaning": "由于",
+      "kind": "phrase"
+    },
+    {
+      "term": "shrink",
+      "meaning": "收缩；缩小"
+    },
+    {
+      "term": "private",
+      "meaning": "私人的"
+    },
+    {
+      "term": "privacy",
+      "meaning": "隐私"
+    },
+    {
+      "term": "domestic",
+      "meaning": "国内的；家庭的"
+    },
+    {
+      "term": "domestically",
+      "meaning": "在国内；家务方面"
+    },
+    {
+      "term": "dominant",
+      "meaning": "占主导地位的"
+    },
+    {
+      "term": "nationality",
+      "meaning": "国籍；民族"
+    },
+    {
+      "term": "nationwide",
+      "meaning": "全国范围的"
+    },
+    {
+      "term": "urbanise",
+      "meaning": "使城市化"
+    },
+    {
+      "term": "urbanisation",
+      "meaning": "城市化"
+    },
+    {
+      "term": "rural",
+      "meaning": "农村的"
+    },
+    {
+      "term": "suburb",
+      "meaning": "郊区"
+    },
+    {
+      "term": "province",
+      "meaning": "省"
+    },
+    {
+      "term": "landlord",
+      "meaning": "房东；地主"
+    },
+    {
+      "term": "landlady",
+      "meaning": "女房东"
+    },
+    {
+      "term": "continent",
+      "meaning": "大洲；大陆"
+    },
+    {
+      "term": "potential",
+      "meaning": "潜在的；潜力"
+    },
+    {
+      "term": "spot",
+      "meaning": "地点；斑点；发现"
+    },
+    {
+      "term": "plot",
+      "meaning": "情节；小块地；密谋"
+    },
+    {
+      "term": "stain",
+      "meaning": "污渍；染色"
+    },
+    {
+      "term": "exclusive",
+      "meaning": "独有的；排外的"
+    },
+    {
+      "term": "conclude",
+      "meaning": "得出结论；结束"
+    },
+    {
+      "term": "conclusive",
+      "meaning": "决定性的；确凿的"
+    },
+    {
+      "term": "conclusion",
+      "meaning": "结论；结尾"
+    },
+    {
+      "term": "author",
+      "meaning": "作者；作家"
+    },
+    {
+      "term": "authority",
+      "meaning": "权威；当局"
+    },
+    {
+      "term": "authentic",
+      "meaning": "真实的；可信的"
+    },
+    {
+      "term": "authorise",
+      "meaning": "授权；批准"
+    },
+    {
+      "term": "authorisation",
+      "meaning": "授权；批准"
+    },
+    {
+      "term": "official",
+      "meaning": "官方的；官员"
+    },
+    {
+      "term": "officer",
+      "meaning": "军官；官员"
+    },
+    {
+      "term": "please",
+      "meaning": "使高兴；请"
+    },
+    {
+      "term": "pleasing",
+      "meaning": "令人愉快的"
+    },
+    {
+      "term": "pleasure",
+      "meaning": "快乐；乐事"
+    },
+    {
+      "term": "pleased",
+      "meaning": "高兴的；满意的"
+    },
+    {
+      "term": "pleasant",
+      "meaning": "令人愉快的"
+    },
+    {
+      "term": "unpleasant",
+      "meaning": "令人不快的"
+    },
+    {
+      "term": "polite",
+      "meaning": "礼貌的"
+    },
+    {
+      "term": "excite",
+      "meaning": "使兴奋；刺激"
+    },
+    {
+      "term": "later",
+      "meaning": "后来；稍后"
+    },
+    {
+      "term": "latter",
+      "meaning": "后者；后者的"
+    },
+    {
+      "term": "lately",
+      "meaning": "最近；近来"
+    },
+    {
+      "term": "former",
+      "meaning": "以前的；前者"
+    },
+    {
+      "term": "previous",
+      "meaning": "以前的；先前的"
+    },
+    {
+      "term": "previously",
+      "meaning": "先前；以前"
+    },
+    {
+      "term": "latest",
+      "meaning": "最新的；最近的"
+    },
+    {
+      "term": "accumulate",
+      "meaning": "积累；积聚"
+    },
+    {
+      "term": "accumulation",
+      "meaning": "积累；积聚"
+    },
+    {
+      "term": "absolute",
+      "meaning": "绝对的；完全的"
+    },
+    {
+      "term": "absolutely",
+      "meaning": "绝对地；完全地"
+    },
+    {
+      "term": "extreme",
+      "meaning": "极端的；极度"
+    },
+    {
+      "term": "extremely",
+      "meaning": "极其；非常"
+    },
+    {
+      "term": "thorough",
+      "meaning": "彻底的；全面的"
+    },
+    {
+      "term": "thoroughly",
+      "meaning": "彻底地；全面地"
+    },
+    {
+      "term": "through",
+      "meaning": "通过；穿过"
+    },
+    {
+      "term": "cross",
+      "meaning": "穿过；十字"
+    },
+    {
+      "term": "throughout",
+      "meaning": "遍及；贯穿"
+    },
+    {
+      "term": "specialise",
+      "meaning": "专门从事；专攻"
+    },
+    {
+      "term": "specialist",
+      "meaning": "专家"
+    },
+    {
+      "term": "single",
+      "meaning": "单一的；单身的"
+    },
+    {
+      "term": "singular",
+      "meaning": "单一的；非凡的"
+    },
+    {
+      "term": "unique",
+      "meaning": "独特的；唯一的"
+    },
+    {
+      "term": "particular",
+      "meaning": "特别的；特定的"
+    },
+    {
+      "term": "particularly",
+      "meaning": "尤其；特别"
+    },
+    {
+      "term": "especially",
+      "meaning": "尤其；特别"
+    },
+    {
+      "term": "peculiar",
+      "meaning": "奇特的；特有的"
+    },
+    {
+      "term": "specify",
+      "meaning": "明确说明；指定"
+    },
+    {
+      "term": "detail",
+      "meaning": "细节"
+    },
+    {
+      "term": "tailor",
+      "meaning": "裁缝；定制"
+    },
+    {
+      "term": "fail",
+      "meaning": "失败；未能"
+    },
+    {
+      "term": "acquaintance",
+      "meaning": "熟人；相识"
+    },
+    {
+      "term": "acquaint",
+      "meaning": "使熟悉"
+    },
+    {
+      "term": "period",
+      "meaning": "时期；句号"
+    },
+    {
+      "term": "isolate",
+      "meaning": "隔离；孤立"
+    },
+    {
+      "term": "radar",
+      "meaning": "雷达"
+    },
+    {
+      "term": "radiate",
+      "meaning": "辐射；散发"
+    },
+    {
+      "term": "mystery",
+      "meaning": "谜；神秘"
+    },
+    {
+      "term": "best",
+      "meaning": "最好的"
+    },
+    {
+      "term": "acknowledge",
+      "meaning": "承认；致谢"
+    },
+    {
+      "term": "psychology",
+      "meaning": "心理学"
+    },
+    {
+      "term": "philosophy",
+      "meaning": "哲学"
+    },
+    {
+      "term": "article",
+      "meaning": "文章；物品"
+    },
+    {
+      "term": "medicine",
+      "meaning": "药；医学"
+    },
+    {
+      "term": "medical",
+      "meaning": "医学的"
+    },
+    {
+      "term": "drug",
+      "meaning": "药；毒品"
+    },
+    {
+      "term": "theory",
+      "meaning": "理论"
+    },
+    {
+      "term": "chemistry",
+      "meaning": "化学"
+    },
+    {
+      "term": "chemical",
+      "meaning": "化学的；化学品"
+    },
+    {
+      "term": "chemist",
+      "meaning": "化学家；药剂师"
+    },
+    {
+      "term": "coal",
+      "meaning": "煤"
+    },
+    {
+      "term": "thus",
+      "meaning": "因此；这样"
+    },
+    {
+      "term": "unless",
+      "meaning": "除非"
+    },
+    {
+      "term": "until",
+      "meaning": "直到"
+    },
+    {
+      "term": "whereas",
+      "meaning": "然而；鉴于"
+    },
+    {
+      "term": "thereby",
+      "meaning": "因此；从而"
+    },
+    {
+      "term": "nevertheless",
+      "meaning": "然而；不过"
+    },
+    {
+      "term": "moreover",
+      "meaning": "此外；而且"
+    },
+    {
+      "term": "furthermore",
+      "meaning": "此外；而且"
+    }
   ]
 }
