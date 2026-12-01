@@ -8,8 +8,9 @@ import { get, post, errorMessage } from '@/api/client';
 import {
   PHRASE_GROUPS, type PhraseStatus, type PhraseGroup,
 } from '@tutor/shared';
+import PhraseStudy from './PhraseStudy.vue';
 
-type View = 'home' | 'group';
+type View = 'home' | 'group' | 'study';
 type Area = 'verb' | 'prep' | 'idiom' | 'noun';
 type Filter = 'all' | 'gray' | 'green' | 'yellow' | 'red';
 
@@ -36,6 +37,7 @@ const AREAS: { key: Area; label: string; sub: string }[] = [
 
 const area = ref<Area>('verb');
 const view = ref<View>('home');
+const studyGroup = ref<string>('all');
 const current = ref<PhraseGroup | null>(null);
 const stats = ref<GroupStat[]>([]);
 const words = ref<PhraseWord[]>([]);
@@ -74,12 +76,29 @@ async function loadStats() {
   } catch (err) { error.value = errorMessage(err); }
 }
 
-async function openGroup(g: PhraseGroup) {
+/** 点分组卡片 → 直接进入逐卡背诵（百词斩式） */
+function openGroup(g: PhraseGroup) {
+  studyGroup.value = g.key;
+  view.value = 'study';
+}
+
+/** 词墙浏览入口 */
+async function browseGroup(g: PhraseGroup | null) {
+  if (!g) { view.value = 'home'; return; }
   current.value = g;
   view.value = 'group';
   filter.value = 'all';
   query.value = '';
   await loadWords();
+}
+
+function startStudyAll() {
+  studyGroup.value = 'all';
+  view.value = 'study';
+}
+
+function studyThisGroup() {
+  if (current.value) { studyGroup.value = current.value.key; view.value = 'study'; }
 }
 
 async function loadWords() {
@@ -191,8 +210,24 @@ onBeforeUnmount(() => { if (flushTimer) window.clearTimeout(flushTimer); window.
 
 <template>
   <section class="phrase">
+    <!-- ========== 逐卡背诵（百词斩式） ========== -->
+    <PhraseStudy
+      v-if="view === 'study'"
+      :group="studyGroup"
+      @home="goHome"
+      @browse="studyGroup === 'all' ? goHome() : browseGroup(PHRASE_GROUPS.find((g) => g.key === studyGroup) ?? null)"
+    />
+
     <!-- ========== 首页：四大区 + 分组卡片网格 ========== -->
-    <template v-if="view === 'home'">
+    <template v-else-if="view === 'home'">
+      <div class="pg-study-entry">
+        <div class="pg-study-copy">
+          <b>逐卡背诵 · 百词斩式</b>
+          <span>看词组选中文 → 看中文选词组，两关都过标记掌握，7 天后再复习</span>
+        </div>
+        <button class="pg-study-btn" type="button" @click="startStudyAll">开始背诵全部 →</button>
+      </div>
+
       <div class="pg-area-tabs">
         <button
           v-for="a in AREAS" :key="a.key"
@@ -217,11 +252,11 @@ onBeforeUnmount(() => { if (flushTimer) window.clearTimeout(flushTimer); window.
             <span class="pg-dot pg-dot-red" />{{ statOf(g.key).red }}
             <span class="pg-card-gray">灰 {{ statOf(g.key).gray }}</span>
           </div>
-          <div class="pg-card-foot">{{ statOf(g.key).total ? `已过 ${progress(statOf(g.key))}%` : '暂无词组' }} <span aria-hidden="true">→</span></div>
+          <div class="pg-card-foot">{{ statOf(g.key).total ? `已过 ${progress(statOf(g.key))}%` : '暂无词组' }} <span aria-hidden="true">背诵 →</span></div>
         </button>
       </div>
 
-      <p class="pg-tip">同一动词的词组归在一组，点进去对比着记（如 turn on / turn off / turn up / turn down 都在「turn 系列」）。单击词组切换灰→绿→黄→红。</p>
+      <p class="pg-tip">同一动词的词组归在一组，点进去逐卡背诵（如 turn on / turn off / turn up / turn down 都在「turn 系列」）。想快速浏览或手动标记，可进组后切到「词墙浏览」。</p>
     </template>
 
     <!-- ========== 词组墙：某一分组 ========== -->
@@ -230,6 +265,7 @@ onBeforeUnmount(() => { if (flushTimer) window.clearTimeout(flushTimer); window.
         <button class="pg-back" type="button" @click="goHome">← 返回背词组</button>
         <span class="pg-current-title">{{ current.label }}</span>
         <span class="pg-current-desc">{{ current.desc }}</span>
+        <button class="pg-study-inline" type="button" @click="studyThisGroup">▶ 开始逐卡背诵</button>
       </div>
 
       <div class="pg-stats">
@@ -287,6 +323,13 @@ onBeforeUnmount(() => { if (flushTimer) window.clearTimeout(flushTimer); window.
 
 <style scoped>
 .phrase { padding: 4px 0 10px; }
+.pg-study-entry { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 16px 18px; margin-bottom: 16px; border: 1px solid var(--accent); border-radius: 12px; background: var(--accent-soft); }
+.pg-study-copy { display: flex; flex-direction: column; gap: 5px; }
+.pg-study-copy b { font-family: var(--serif); font-size: 16px; color: var(--ink); }
+.pg-study-copy span { font-size: 12.5px; color: var(--muted); }
+.pg-study-btn { padding: 10px 18px; border: none; border-radius: 9px; background: var(--accent); color: #fff; font-size: 13.5px; cursor: pointer; font-family: var(--sans); white-space: nowrap; }
+.pg-study-inline { margin-left: auto; padding: 7px 14px; border: 1px solid var(--accent); border-radius: 8px; background: var(--accent-soft); color: var(--accent); font-size: 12.5px; cursor: pointer; font-family: var(--sans); }
+.pg-study-inline:hover { background: var(--accent); color: #fff; }
 .pg-area-tabs { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
 .pg-area-tab {
   padding: 12px 20px; border: 1px solid var(--line-strong); border-radius: 10px;
