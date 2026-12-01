@@ -2,6 +2,7 @@
 
 export * from './tex';
 export * from './reviewGroups';
+export * from './phraseGroups';
 
 /** 科目代码联合类型：数学 / 英语 / 计算机 */
 export type SubjectCode = 'math' | 'english' | 'cs';
