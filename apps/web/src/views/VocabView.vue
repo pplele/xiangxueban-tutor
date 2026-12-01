@@ -6,6 +6,7 @@ import ErrorState from '@/components/ErrorState.vue';
 import NavIcon from '@/components/NavIcon.vue';
 import VocabCourse from '@/components/VocabCourse.vue';
 import ReviewWords from '@/components/ReviewWords.vue';
+import PhraseGroups from '@/components/PhraseGroups.vue';
 import { buildMemoryBody, normalizeMemoryBody, type MemoryDraft } from '@/lib/memory';
 
 type Mark = 'green' | 'yellow' | 'red';
@@ -81,7 +82,7 @@ function readDraft(): Draft | null {
   }
 }
 
-const tab = ref<'test' | 'history' | 'course' | 'essay' | 'collocation' | 'story' | 'review'>('test');
+const tab = ref<'test' | 'history' | 'course' | 'essay' | 'phrase' | 'story' | 'review'>('test');
 const loading = ref(true);
 const error = ref('');
 
@@ -537,220 +538,12 @@ function detailByState(state: string) {
 }
 
 
-// ---------- 背搭配：模仿不背单词的卡片模式（与单词测试拆开） ----------
-interface CollocationCard {
-  /** 内置为 vocab_words.id（正数），自建为 -user_collocations.id（负数） */
-  id: number;
-  word: string;
-  meaning: string;
-  exampleEn: string;
-  exampleZh: string;
-  status: string;
-  seen: number;
-  /** true=自己添加的搭配，可删除 */
-  custom: boolean;
-}
-interface CollocationStats {
-  total: number;
-  newCount: number;
-  learning: number;
-  known: number;
-  studied: number;
-}
-type CardFilter = 'all' | 'new' | 'learning' | 'known';
-
-const collCards = ref<CollocationCard[]>([]);
-const collStats = ref<CollocationStats | null>(null);
-const collLoading = ref(false);
-const collError = ref('');
-/** 当前卡片下标（在过滤后的队列里） */
-const collIndex = ref(0);
-/** 是否已翻到背面（看释义/例句/翻译） */
-const collFlipped = ref(false);
-/** 筛选：全部 / 未学 / 模糊 / 已掌握 */
-const collFilter = ref<CardFilter>('all');
-/** 是否乱序 */
-const collShuffle = ref(false);
-/** 打乱用的顺序（卡片 id 数组） */
-const collOrder = ref<number[]>([]);
-/** 本轮已过卡片数（用于进度展示） */
-const collRoundDone = ref(0);
-/** 浏览器是否支持语音合成 */
+/** 浏览器是否支持语音合成（右键取词朗读 / 故事朗读用） */
 const ttsSupported = typeof window !== 'undefined' && 'speechSynthesis' in window;
-/** 当前正在朗读的卡片 id */
+/** 当前正在朗读的 id */
 const speakingId = ref<number | null>(null);
 
-// ---------- 背搭配：搜索 + 自建搭配 ----------
-/** 搜索词：空格分词，全部命中才算匹配（AND），大小写不敏感 */
-const collQuery = ref('');
-const collKeywords = computed(() =>
-  collQuery.value.trim().toLowerCase().split(/\s+/).filter(Boolean),
-);
-/** 短语、中文释义、英文例句、例句翻译一起搜 */
-const collSearchScope = computed<CollocationCard[]>(() => {
-  const kws = collKeywords.value;
-  if (!kws.length) return collCards.value;
-  return collCards.value.filter((c) => {
-    const hay = [c.word, c.meaning, c.exampleEn, c.exampleZh].join(' ').toLowerCase();
-    return kws.every((k) => hay.includes(k));
-  });
-});
-/** 搜索词一变就回到第一张，避免下标越界看着像空卡片 */
-watch(collKeywords, () => {
-  collIndex.value = 0;
-  collFlipped.value = false;
-  collRoundDone.value = 0;
-  speakingId.value = null;
-});
-
-/** 自建搭配表单 */
-const collFormOpen = ref(false);
-const collFormSaving = ref(false);
-const collFormError = ref('');
-const collForm = reactive({ word: '', meaning: '', exampleEn: '', exampleZh: '' });
-
-/** 按搜索 + 筛选 + 乱序得到当前卡片队列 */
-const collQueue = computed(() => {
-  let list = collSearchScope.value;
-  if (collFilter.value !== 'all') list = list.filter((c) => c.status === collFilter.value);
-  if (collShuffle.value) {
-    const map = new Map(list.map((c) => [c.id, c]));
-    list = collOrder.value.map((id) => map.get(id)).filter((c): c is CollocationCard => Boolean(c));
-  }
-  return list;
-});
-const collCurrent = computed<CollocationCard | null>(() => collQueue.value[collIndex.value] ?? null);
-const collProgressPct = computed(() => {
-  if (!collQueue.value.length) return 0;
-  return Math.round(((collIndex.value + 1) / collQueue.value.length) * 100);
-});
-
-/** 调用 GET /vocab/collocations 拉取卡片与统计。 */
-async function loadCollocations(keepIndex = false) {
-  collLoading.value = true;
-  collError.value = '';
-  try {
-    const res = await get<{ cards: CollocationCard[]; stats: CollocationStats }>('/vocab/collocations');
-    collCards.value = res.cards;
-    collStats.value = res.stats;
-    if (collOrder.value.length !== res.cards.length) {
-      const ids = res.cards.map((c) => c.id);
-      collOrder.value = collShuffle.value ? shuffleIds(ids) : ids;
-    }
-    if (!keepIndex) {
-      collIndex.value = 0;
-      collFlipped.value = false;
-      collRoundDone.value = 0;
-    }
-  } catch (err) {
-    collError.value = errorMessage(err);
-  } finally {
-    collLoading.value = false;
-  }
-}
-
-/** Fisher-Yates 洗牌，返回打乱后的 id 数组。 */
-function shuffleIds(ids: number[]): number[] {
-  const a = [...ids];
-  for (let i = a.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
-/** 切到「背搭配」标签并首次加载。 */
-async function openCollocation() {
-  tab.value = 'collocation';
-  if (!collCards.value.length) await loadCollocations();
-}
-
-/** 清空自建搭配表单 */
-function resetCollForm() {
-  collForm.word = '';
-  collForm.meaning = '';
-  collForm.exampleEn = '';
-  collForm.exampleZh = '';
-  collFormError.value = '';
-}
-
-/** 展开/收起自建搭配表单 */
-function toggleCollForm() {
-  collFormOpen.value = !collFormOpen.value;
-  if (!collFormOpen.value) resetCollForm();
-}
-
-/** 保存一条自建搭配，成功后自动定位到这张卡片，马上就能背 */
-async function saveCustomCollocation() {
-  if (collFormSaving.value) return;
-  const word = collForm.word.trim();
-  if (!word) {
-    collFormError.value = '先填搭配短语，比如 make a difference';
-    return;
-  }
-  collFormSaving.value = true;
-  collFormError.value = '';
-  try {
-    const card = await post<CollocationCard>('/vocab/collocations', {
-      word,
-      meaning: collForm.meaning.trim(),
-      exampleEn: collForm.exampleEn.trim(),
-      exampleZh: collForm.exampleZh.trim(),
-    });
-    resetCollForm();
-    collFormOpen.value = false;
-    await loadCollocations();
-    // 用新短语当搜索词，列表里只会剩这一张，不用在 1000+ 条里找
-    collQuery.value = card.word;
-    collIndex.value = 0;
-    collFlipped.value = false;
-    collRoundDone.value = 0;
-  } catch (err) {
-    collFormError.value = errorMessage(err);
-  } finally {
-    collFormSaving.value = false;
-  }
-}
-
-/** 删除当前自建搭配（内置搭配没有删除按钮） */
-async function removeCustomCollocation() {
-  const cur = collCurrent.value;
-  if (!cur?.custom) return;
-  if (!window.confirm(`删除自建搭配「${cur.word}」？这张卡会从背搭配里移除。`)) return;
-  try {
-    // 自建卡片 id 存的是负数，取绝对值才是数据库 id
-    await del(`/vocab/collocations/${-cur.id}`);
-    await loadCollocations();
-  } catch (err) {
-    collError.value = errorMessage(err);
-  }
-}
-
-/** 切换筛选：重置到第一张并翻回正面。 */
-function setCollFilter(f: CardFilter) {
-  collFilter.value = f;
-  collIndex.value = 0;
-  collFlipped.value = false;
-  collRoundDone.value = 0;
-}
-
-/** 切换乱序：开则打乱，关则恢复词表原序。 */
-function reshuffleColl() {
-  collShuffle.value = !collShuffle.value;
-  collOrder.value = collShuffle.value
-    ? shuffleIds(collCards.value.map((c) => c.id))
-    : collCards.value.map((c) => c.id);
-  collIndex.value = 0;
-  collFlipped.value = false;
-  collRoundDone.value = 0;
-}
-
-/** 翻卡：点击卡片正面显示背面，再点翻回。 */
-function flipCard() {
-  if (collCurrent.value) collFlipped.value = !collFlipped.value;
-}
-
-/** 用浏览器语音合成朗读英文（不背单词式点喇叭听发音）。 */
+/** 用浏览器语音合成朗读英文（右键取词 / 故事朗读共用）。 */
 function speak(text: string, id: number) {
   if (!ttsSupported || !text) return;
   window.speechSynthesis.cancel();
@@ -762,53 +555,6 @@ function speak(text: string, id: number) {
   u.onend = () => { speakingId.value = null; };
   u.onerror = () => { speakingId.value = null; };
   window.speechSynthesis.speak(u);
-}
-
-/** 标记当前卡片掌握状态，保存进度并自动进入下一张。 */
-async function markCollocation(status: 'new' | 'learning' | 'known') {
-  const cur = collCurrent.value;
-  if (!cur) return;
-  try {
-    await post('/vocab/collocations/progress', { wordId: cur.id, status });
-  } catch (err) {
-    collError.value = errorMessage(err);
-    return;
-  }
-  // 本地即时更新状态，无需整表重载
-  const target = collCards.value.find((c) => c.id === cur.id);
-  if (target) { target.status = status; target.seen += 1; }
-  if (collStats.value) {
-    if (status === 'known') { collStats.value.known += 1; collStats.value.learning = Math.max(0, collStats.value.learning - (cur.status === 'learning' ? 1 : 0)); }
-    else if (status === 'learning') { collStats.value.learning += 1; }
-    collStats.value.newCount = Math.max(0, collStats.value.newCount - (cur.status === 'new' ? 1 : 0));
-    collStats.value.studied += 1;
-  }
-  collRoundDone.value += 1;
-  collFlipped.value = false;
-  // 若当前筛选下这张已不符合条件（如筛「未学」却标了认识），队列会缩短，注意下标
-  if (collIndex.value >= collQueue.value.length - 1) collIndex.value = 0;
-  else collIndex.value += 1;
-}
-
-/** 前进/后退一张（不写进度）。 */
-function collStep(delta: number) {
-  const len = collQueue.value.length;
-  if (!len) return;
-  collIndex.value = (collIndex.value + delta + len) % len;
-  collFlipped.value = false;
-  speakingId.value = null;
-  if (ttsSupported) window.speechSynthesis.cancel();
-}
-
-/** 重置全部搭配学习进度（二次确认后执行）。 */
-async function resetCollProgress() {
-  if (!window.confirm('确定清空所有固定搭配的学习进度吗？此操作不可撤销。')) return;
-  try {
-    await post('/vocab/collocations/reset', {});
-    await loadCollocations();
-  } catch (err) {
-    collError.value = errorMessage(err);
-  }
 }
 
 // ---------- 单词趣味记忆：故事 / 谚语 / 近似词 + 每日复习打卡 ----------
@@ -1408,11 +1154,13 @@ onBeforeUnmount(() => {
   <div class="page page-wide vocab-page">
     <header class="page-header">
       <div>
-        <div class="eyebrow">{{ tab === 'review' ? '英语 · 分块复习' : '英语 · 词汇查漏补缺' }}</div>
-        <h1 class="page-title">{{ tab === 'review' ? '复习单词' : '单词本 · 一轮一轮过' }}</h1>
+        <div class="eyebrow">{{ tab === 'review' ? '英语 · 分块复习' : tab === 'phrase' ? '英语 · 词组速记' : '英语 · 词汇查漏补缺' }}</div>
+        <h1 class="page-title">{{ tab === 'review' ? '复习单词' : tab === 'phrase' ? '背词组' : '单词本 · 一轮一轮过' }}</h1>
         <p class="page-desc">
           {{ tab === 'review'
             ? '按教材单元 / 题目词法分成小块，一块一块过；照片识别导入的新词全部从灰色开始，点 1 下熟悉、2 下模糊、3 下遗忘。'
+            : tab === 'phrase'
+            ? '真题核心词组 765 条，按核心动词 / 介词 / 语义场景分类；同一动词的词组放一起对比记（如 turn on / turn off / turn up）。单击切换灰→绿→黄→红。'
             : '单击 = 熟悉（绿），连点两下 = 模糊（黄），连点三下 = 遗忘（红）；不点的词保留原区，不用逐个重新点。右键任意单词看释义，鼠标移开即隐藏。' }}
         </p>
       </div>
@@ -1421,14 +1169,15 @@ onBeforeUnmount(() => {
         <button class="tab" :class="{ on: tab === 'history' }" type="button" @click="openHistory">我的记录</button>
         <button class="tab" :class="{ on: tab === 'course' }" type="button" @click="tab = 'course'">学单词</button>
         <button class="tab" :class="{ on: tab === 'essay' }" type="button" @click="openEssay">我的作文</button>
-        <button class="tab tab-highlight" :class="{ on: tab === 'collocation' }" type="button" @click="openCollocation">背搭配</button>
+        <button class="tab tab-highlight" :class="{ on: tab === 'phrase' }" type="button" @click="tab = 'phrase'">背词组</button>
         <button class="tab tab-highlight" :class="{ on: tab === 'story' }" type="button" @click="openStory">单词趣味记忆</button>
         <button class="tab tab-highlight" :class="{ on: tab === 'review' }" type="button" @click="tab = 'review'">复习单词</button>
       </div>
     </header>
 
-    <!-- 复习单词是独立分块词表，不受 3000 词表加载状态影响 -->
+    <!-- 复习单词 / 背词组是独立分块词表，不受 3000 词表加载状态影响 -->
     <section v-if="tab === 'review'"><ReviewWords /></section>
+    <section v-else-if="tab === 'phrase'"><PhraseGroups /></section>
 
     <LoadingState v-else-if="loading" />
     <ErrorState v-else-if="error && !words.length" :message="error" @retry="load" />
@@ -1608,150 +1357,6 @@ onBeforeUnmount(() => {
             </p>
           </div>
         </div>
-      </section>
-
-      <!-- ========== 背搭配：不背单词式卡片 ========== -->
-      <section v-else-if="tab === 'collocation'" class="coll-wrap">
-        <div class="coll-head">
-          <div>
-            <h2 class="block-title">背搭配 · 一个个过</h2>
-            <p class="coll-sub">单词和短语分开背。点卡片翻面看释义、例句和翻译，点喇叭听发音；底部标记「认识 / 模糊 / 不认识」自动进入下一张。</p>
-          </div>
-          <div class="coll-head-actions">
-            <button class="btn btn-sm btn-primary" type="button" @click="toggleCollForm">
-              {{ collFormOpen ? '收起表单' : '＋ 添加搭配' }}
-            </button>
-            <button class="btn btn-sm" type="button" @click="resetCollProgress">重置进度</button>
-          </div>
-        </div>
-
-        <!-- 自建搭配：把自己记不住的短语也加进来一起背 -->
-        <div v-if="collFormOpen" class="card card-pad coll-custom-form">
-          <div class="block-head">
-            <h2 class="block-title">添加一条自己的搭配</h2>
-            <span class="muted-note">短语必填，释义和例句选填；加完就能翻卡、听发音、记掌握状态</span>
-          </div>
-          <div v-if="collFormError" class="banner banner-error">{{ collFormError }}</div>
-          <div class="essay-field">
-            <label>搭配短语 <span class="muted-note">· 必填，如 make a difference</span></label>
-            <input v-model="collForm.word" class="input" maxlength="120" placeholder="如：make a difference" />
-          </div>
-          <div class="essay-field">
-            <label>中文释义 <span class="muted-note">· 选填</span></label>
-            <input v-model="collForm.meaning" class="input" maxlength="300" placeholder="如：产生影响，起作用" />
-          </div>
-          <div class="essay-field">
-            <label>英文例句 <span class="muted-note">· 选填，写了就能在卡片背面听整句发音</span></label>
-            <input v-model="collForm.exampleEn" class="input" maxlength="1000" placeholder="如：Small actions can make a difference." />
-          </div>
-          <div class="essay-field">
-            <label>例句翻译 <span class="muted-note">· 选填</span></label>
-            <input v-model="collForm.exampleZh" class="input" maxlength="1000" placeholder="如：小小的行动也能带来改变。" />
-          </div>
-          <div class="essay-form-foot">
-            <button class="btn btn-sm" type="button" @click="toggleCollForm">取消</button>
-            <div class="spacer" />
-            <button class="btn btn-sm btn-primary" type="button" :disabled="collFormSaving" @click="saveCustomCollocation">
-              {{ collFormSaving ? '保存中…' : '加入背搭配' }}
-            </button>
-          </div>
-        </div>
-
-        <div v-if="collLoading" class="card card-pad muted">正在加载搭配卡片…</div>
-        <ErrorState v-else-if="collError" :message="collError" @retry="loadCollocations()" />
-        <template v-else>
-          <!-- 统计条 -->
-          <div v-if="collStats" class="coll-stats coll-stats-5">
-            <div class="coll-stat"><span class="coll-stat-num">{{ collStats.total }}</span><span class="coll-stat-label">总搭配</span></div>
-            <div class="coll-stat"><span class="coll-stat-num coll-c-green">{{ collStats.known }}</span><span class="coll-stat-label">已认识</span></div>
-            <div class="coll-stat"><span class="coll-stat-num coll-c-yellow">{{ collStats.learning }}</span><span class="coll-stat-label">模糊</span></div>
-            <div class="coll-stat"><span class="coll-stat-num coll-c-red">{{ collStats.newCount }}</span><span class="coll-stat-label">未学</span></div>
-            <div class="coll-stat"><span class="coll-stat-num">{{ collCards.filter((c) => c.custom).length }}</span><span class="coll-stat-label">自建</span></div>
-          </div>
-
-          <!-- 搜索：短语 / 释义 / 例句一起找 -->
-          <div class="coll-search">
-            <input
-              v-model="collQuery"
-              class="input"
-              type="search"
-              maxlength="200"
-              placeholder="搜搭配：如 make a difference / 产生影响 / 多个词用空格隔开"
-            />
-            <button v-if="collQuery" class="btn btn-sm" type="button" @click="collQuery = ''">清除</button>
-            <span v-if="collKeywords.length" class="muted-note">
-              找到 {{ collSearchScope.length }} / {{ collCards.length }} 条
-            </span>
-          </div>
-
-          <!-- 筛选与工具 -->
-          <div class="coll-toolbar">
-            <div class="coll-filters">
-              <button v-for="f in ([['all','全部'],['new','未学'],['learning','模糊'],['known','已认识']] as [CardFilter,string][])" :key="f[0]"
-                class="coll-chip" :class="{ on: collFilter === f[0] }" type="button" @click="setCollFilter(f[0])">{{ f[1] }}</button>
-            </div>
-            <button class="btn btn-sm" :class="{ 'btn-primary': collShuffle }" type="button" @click="reshuffleColl">🔀 乱序</button>
-          </div>
-
-          <!-- 卡片 -->
-          <div v-if="collCurrent" class="coll-card-wrap">
-            <div class="coll-counter">{{ collIndex + 1 }} / {{ collQueue.length }} · 本轮已过 {{ collRoundDone }} 张</div>
-            <div class="coll-progress"><div class="coll-progress-fill" :style="{ width: collProgressPct + '%' }"></div></div>
-
-            <div class="coll-card" :class="{ flipped: collFlipped }" @click="flipCard">
-              <!-- 正面：短语 + 发音 -->
-              <div class="coll-face coll-front">
-                <span class="coll-badge" :class="{ 'coll-badge-custom': collCurrent.custom }">
-                  {{ collCurrent.custom ? '自建搭配' : '固定搭配' }}
-                </span>
-                <div class="coll-word">{{ collCurrent.word }}</div>
-                <button v-if="ttsSupported" class="coll-speak" type="button" :class="{ speaking: speakingId === collCurrent.id }"
-                  title="朗读短语" @click.stop="speak(collCurrent.word, collCurrent.id)">
-                  <NavIcon name="volume" :size="20" /> {{ speakingId === collCurrent.id ? '朗读中…' : '听发音' }}
-                </button>
-                <div class="coll-tap-hint">点击卡片翻面看释义和例句</div>
-              </div>
-              <!-- 背面：释义 + 例句 + 翻译 + 发音 -->
-              <div class="coll-face coll-back">
-                <div class="coll-back-word">{{ collCurrent.word }}</div>
-                <div class="coll-meaning">{{ collCurrent.meaning }}</div>
-                <div v-if="collCurrent.exampleEn" class="coll-example">
-                  <div class="coll-example-line">
-                    <span class="coll-eg-text">{{ collCurrent.exampleEn }}</span>
-                    <button v-if="ttsSupported" class="coll-speak-sm" type="button" title="朗读例句"
-                      @click.stop="speak(collCurrent.exampleEn, collCurrent.id)"><NavIcon name="volume" :size="16" /></button>
-                  </div>
-                  <div class="coll-eg-zh">{{ collCurrent.exampleZh }}</div>
-                </div>
-                <div v-else class="coll-example coll-eg-pending">例句生成中…</div>
-                <div class="coll-tap-hint">点击翻回正面</div>
-              </div>
-            </div>
-
-            <!-- 上一张/下一张；自建搭配可就地删除 -->
-            <div class="coll-nav">
-              <button class="btn btn-sm" type="button" @click="collStep(-1)">← 上一张</button>
-              <button v-if="collCurrent.custom" class="link-btn coll-del" type="button" @click="removeCustomCollocation">删除这条</button>
-              <button class="btn btn-sm" type="button" @click="collStep(1)">下一张 →</button>
-            </div>
-
-            <!-- 三档掌握标记 -->
-            <div class="coll-actions">
-              <button class="coll-mark coll-mark-red" type="button" @click="markCollocation('new')">不认识</button>
-              <button class="coll-mark coll-mark-yellow" type="button" @click="markCollocation('learning')">模糊</button>
-              <button class="coll-mark coll-mark-green" type="button" @click="markCollocation('known')">认识</button>
-            </div>
-          </div>
-
-          <div v-else class="card card-pad muted coll-empty">
-            <template v-if="collKeywords.length">
-              没有找到匹配「{{ collQuery.trim() }}」的搭配。换几个词试试，或点「清除」看全部。
-            </template>
-            <template v-else>
-              这个筛选下暂时没有搭配了。切换到「全部」继续，或重置进度重新开始。
-            </template>
-          </div>
-        </template>
       </section>
 
       <!-- ========== 单词趣味记忆：故事 / 谚语 / 近似 ========== -->
@@ -2067,7 +1672,7 @@ onBeforeUnmount(() => {
 
 <style scoped>
 
-/* ---------- 背搭配：不背单词式卡片 ---------- */
+/* ---------- 卡片/故事区共用样式（背词组已独立为 PhraseGroups.vue） ---------- */
 .tab-highlight { color: var(--brand, #2f7d5d); font-weight: 600; }
 .coll-wrap { display: flex; flex-direction: column; gap: 16px; }
 .coll-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
