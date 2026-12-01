@@ -1,11 +1,12 @@
 {
   "pages": [
+    "pages/phrase/phrase",
     "pages/index/index",
     "pages/chat/chat",
     "pages/wrongbook/wrongbook"
   ],
   "window": {
-    "navigationBarTitleText": "拍题问老师",
+    "navigationBarTitleText": "湘学伴",
     "navigationBarBackgroundColor": "#ffffff",
     "navigationBarTextStyle": "black",
     "backgroundColor": "#f5f6f8"

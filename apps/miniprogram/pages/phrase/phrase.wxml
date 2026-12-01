@@ -1,0 +1,156 @@
+<view class="page">
+
+  <!-- ========== 首页：四大区 + 分组卡片 ========== -->
+  <block wx:if="{{view === 'home'}}">
+    <view class="entry">
+      <view class="entry-copy">
+        <view class="entry-title">逐卡背诵 · 百词斩式</view>
+        <view class="entry-sub">看词组选中文 → 看中文选词组，两关都过标记掌握，7 天后再复习</view>
+      </view>
+      <view class="entry-btn" bindtap="startAll">开始背诵全部 →</view>
+    </view>
+
+    <view class="area-tabs">
+      <view
+        wx:for="{{areas}}" wx:key="key"
+        class="area-tab {{area === item.key ? 'on' : ''}}"
+        data-key="{{item.key}}" bindtap="switchArea"
+      >{{item.label}}<text class="area-sub">{{item.sub}}</text></view>
+    </view>
+
+    <view class="grid">
+      <view
+        wx:for="{{groups}}" wx:key="key"
+        class="gcard" data-key="{{item.key}}" bindtap="startGroup"
+      >
+        <view class="gcard-top">
+          <text class="gcard-label">{{item.label}}</text>
+          <text class="gcard-count">{{item.total}} 条</text>
+        </view>
+        <view class="gcard-desc">{{item.desc}}</view>
+        <view class="gcard-bar"><view class="gcard-fill" style="width:{{item.pct}}%"></view></view>
+        <view class="gcard-foot">已背 {{item.pct}}% <text class="arrow">背诵 →</text></view>
+      </view>
+    </view>
+
+    <view class="tip">同一动词的词组归在一组，点进去逐卡背诵（turn on / off / up / down 都在「turn 系列」）。完全离线，进度存在手机本地，不用开电脑、不用联网。</view>
+    <view class="other-entry" bindtap="goCamera">📷 去拍题问老师（原功能） →</view>
+  </block>
+
+  <!-- ========== 逐卡背诵 ========== -->
+  <block wx:elif="{{view === 'study'}}">
+    <view class="study-head">
+      <view class="back" bindtap="goHome">← 背词组首页</view>
+      <view class="study-title">{{currentGroup ? currentGroup.label : '全部词组'}} · 逐卡背诵</view>
+      <view class="switch">
+        <view class="switch-b on">逐卡背诵</view>
+        <view class="switch-b" bindtap="openBrowse">词墙浏览</view>
+      </view>
+    </view>
+
+    <view class="overview">
+      <view wx:for="{{statCards}}" wx:key="label" class="ov {{item.cls ? 'ov-' + item.cls : ''}}">
+        <text class="ov-num">{{item.value}}</text>
+        <text class="ov-label">{{item.label}}</text>
+      </view>
+    </view>
+
+    <block wx:if="{{!finished}}">
+      <view class="bar">
+        <view class="bar-fill" style="width:{{progressPct}}%"></view>
+        <text class="bar-text">{{idx + 1}} / {{queue.length}} · 已过 {{done}}</text>
+      </view>
+
+      <view wx:if="{{!quiz}}" class="loading">题目准备中…</view>
+      <view wx:else class="qcard">
+        <view class="rounds">
+          <text class="round {{quiz.round === 1 ? 'on' : ''}}">第 1 关 · 看词选义</text>
+          <text class="round-arrow">→</text>
+          <text class="round {{quiz.round === 2 ? 'on' : ''}}">第 2 关 · 看义选词</text>
+          <text class="quit" bindtap="finishEarly">结束本轮</text>
+        </view>
+
+        <view class="prompt-wrap">
+          <view class="prompt-hint">{{quiz.hint}}</view>
+          <view class="prompt {{quiz.promptCls}}">{{quiz.prompt}}</view>
+        </view>
+
+        <view class="options">
+          <view
+            wx:for="{{optionsView}}" wx:key="id"
+            class="option {{item.cls}}"
+            data-id="{{item.id}}" bindtap="choose"
+          >
+            <text class="opt-key">{{item.key}}</text>
+            <text class="opt-text">{{item.text}}</text>
+          </view>
+        </view>
+
+        <view wx:if="{{feedback}}" class="feedback {{feedback.ok ? 'ok' : 'no'}}">
+          <view class="fb-main">{{feedback.main}}</view>
+          <view class="fb-sub">{{feedback.sub}}</view>
+          <view class="fb-next" bindtap="nextCard">{{feedback.nextText}}</view>
+        </view>
+      </view>
+    </block>
+
+    <view wx:else class="finish">
+      <view class="finish-badge">✓</view>
+      <view class="finish-title">本轮完成！</view>
+      <view class="finish-stats">
+        <view><text class="fs-num">{{done}}</text><text class="fs-label">通过词组</text></view>
+        <view><text class="fs-num">{{accuracy}}%</text><text class="fs-label">正确率</text></view>
+        <view><text class="fs-num">{{wrong}}</text><text class="fs-label">答错次数</text></view>
+      </view>
+      <view class="finish-tip">两关都过的词组已标记掌握，7 天后会自动出现在「今日待复习」，间隔重复记得更牢。</view>
+      <view class="finish-actions">
+        <view class="btn-primary" bindtap="restartSession">再来一轮</view>
+        <view class="btn-ghost" bindtap="openBrowse">去词墙看看</view>
+      </view>
+    </view>
+
+    <view class="daily">
+      <text>每日新词量：</text>
+      <view
+        wx:for="{{dayLimits}}" wx:key="*this"
+        class="chip {{limit === item ? 'on' : ''}}"
+        data-n="{{item}}" bindtap="setLimit"
+      >{{item}}</view>
+      <text class="daily-note">到期复习自动加入，不占额度</text>
+    </view>
+  </block>
+
+  <!-- ========== 词墙浏览 ========== -->
+  <block wx:elif="{{view === 'browse'}}">
+    <view class="study-head">
+      <view class="back" bindtap="goHome">← 背词组首页</view>
+      <view class="study-title">{{currentGroup ? currentGroup.label : '全部词组'}} · 词墙浏览</view>
+      <view class="switch">
+        <view class="switch-b" bindtap="goStudy">逐卡背诵</view>
+        <view class="switch-b on">词墙浏览</view>
+      </view>
+    </view>
+
+    <view class="filters">
+      <view class="chip {{browseFilter === 'all' ? 'on' : ''}}" data-key="all" bindtap="setFilter">全部</view>
+      <view class="chip {{browseFilter === 'gray' ? 'on' : ''}}" data-key="gray" bindtap="setFilter">未学</view>
+      <view class="chip {{browseFilter === 'yellow' ? 'on' : ''}}" data-key="yellow" bindtap="setFilter">学习中</view>
+      <view class="chip {{browseFilter === 'green' ? 'on' : ''}}" data-key="green" bindtap="setFilter">已掌握</view>
+      <view class="chip {{browseFilter === 'red' ? 'on' : ''}}" data-key="red" bindtap="setFilter">需复习</view>
+      <view class="chip" bindtap="toggleMeaning">{{showMeaning ? '隐藏释义' : '显示释义'}}</view>
+      <view class="chip" bindtap="resetCurrent">重置本组</view>
+    </view>
+
+    <view class="wall">
+      <view
+        wx:for="{{browseWords}}" wx:key="id"
+        wx:if="{{browseFilter === 'all' || browseFilter === item.status}}"
+        class="word {{item.status}}"
+      >
+        <text class="word-term">{{item.term}}</text>
+        <text wx:if="{{showMeaning}}" class="word-meaning">{{item.meaning}}</text>
+      </view>
+    </view>
+  </block>
+
+</view>
